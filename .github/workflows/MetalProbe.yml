@@ -1,0 +1,28 @@
+# Experiment: is there a usable Metal device on GitHub's hosted macOS arm64 runners?
+name: Metal probe (experiment)
+on:
+  push:
+    branches: [puma/metal-probe]
+jobs:
+  probe:
+    name: ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-14, macos-15]
+    steps:
+      - run: system_profiler SPDisplaysDataType
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.13"
+      - name: Metal.jl
+        run: |
+          julia --startup-file=no -e '
+            using Pkg; Pkg.add("Metal"; io=devnull)
+            using Metal
+            println("Metal.functional() = ", Metal.functional())
+            if Metal.functional()
+              println(Metal.device())
+              a = MtlArray(Float32[1, 2, 3]); println("sum on device: ", sum(a .* 2f0))
+            end'
