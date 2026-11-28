@@ -1,0 +1,80 @@
+# Experiment: build the CPU library on GitHub-hosted runners for more platforms, and load it
+# in a plain C process on each. The Windows build is also run on Windows on ARM (x64
+# emulation): Julia publishes no Windows arm64 build, so juliac cannot build one natively.
+# Nothing is published.
+name: Platforms (experiment)
+
+on:
+  push:
+    branches: [puma/platforms]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { label: linux-x86_64, runner: ubuntu-22.04 }
+          - { label: linux-aarch64, runner: ubuntu-22.04-arm }
+          - { label: macos-arm64, runner: macos-latest }
+          - { label: macos-x86_64, runner: macos-15-intel }
+          - { label: windows-x86_64, runner: windows-latest }
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: package
+      - uses: actions/checkout@v5
+        with:
+          repository: madsuite-org/cnlplib
+          path: cnlplib
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.13.4"
+      - name: Build
+        shell: bash
+        run: julia --startup-file=no cnlplib/scripts/build-library.jl package lv build
+      - name: What was built
+        shell: bash
+        run: |
+          find build/lv -maxdepth 2 | sort | head -40
+          du -sh build/lv
+      - name: Load it in a plain C process
+        shell: bash
+        run: |
+          lib=$(find build/lv -maxdepth 2 -name 'liblv.so' -o -maxdepth 2 -name 'liblv.dylib' -o -maxdepth 2 -name 'lv.dll' -o -maxdepth 2 -name 'liblv.dll' | head -1)
+          echo "library: $lib"
+          if [ "$RUNNER_OS" = Windows ]; then
+            gcc -std=c99 -O2 -o smoke.exe package/.github/platforms/smoke.c
+            PATH="$(dirname "$lib"):$PATH" ./smoke.exe "$lib" 10
+          else
+            cc -std=c99 -O2 -o smoke package/.github/platforms/smoke.c -ldl -lm
+            env -i PATH=/usr/bin:/bin ./smoke "$lib" 10
+          fi
+      - name: Pack
+        shell: bash
+        run: tar -czf lv-${{ matrix.label }}.tar.gz -C build lv $( [ -f smoke.exe ] && echo -C .. smoke.exe ) && ls -la lv-*.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lv-${{ matrix.label }}
+          path: lv-${{ matrix.label }}.tar.gz
+          retention-days: 3
+
+  windows-arm:
+    name: windows-x86_64 on Windows ARM (emulated)
+    needs: build
+    if: always()
+    runs-on: windows-11-arm
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: lv-windows-x86_64
+      - name: Run the x64 build under emulation
+        shell: bash
+        run: |
+          mkdir x && tar -xzf lv-windows-x86_64.tar.gz -C x
+          lib=$(find x/lv -maxdepth 2 -name '*lv.dll' | head -1)
+          echo "library: $lib"; uname -a
+          PATH="$(dirname "$lib"):$PATH" x/smoke.exe "$lib" 10
