@@ -1,0 +1,15 @@
+# Problem 43 (not in V-767; a Bratu-type grid problem): test18.for NEXT = 43.
+# The equations F(x) = 0 on an M x M grid, N = M^2, unknown k = i + (j - 1) M.
+# test18.for has no lower bound on N here; M = 1 would index outside x, so N >= 4.
+
+function lv18_p43_model end
+function lv18_p43_recipe end
+function lv18_p43_args end
+lv18_p43_size(N) = (N >= 4 || throw(ArgumentError("N must be at least 4")); isqrt(N)^2)
+lv18_p43_side(N) = isqrt(N)
+@inline lv18_p43_h2(M) = 1 / (M + 1)^2
+@inline lv18_p43_center(x, i, j, M, h2) = 4 * x[i+(j-1)*M] + h2 * exp(x[i+(j-1)*M])
+@inline lv18_p43_west(x, i, j, M) = -x[i+(j-1)*M-1]
+@inline lv18_p43_east(x, i, j, M) = -x[i+(j-1)*M+1]
+@inline lv18_p43_south(x, i, j, M) = -x[i+(j-1)*M-M]
+@inline lv18_p43_north(x, i, j, M) = -x[i+(j-1)*M+M]
