@@ -246,10 +246,11 @@ include("reference_lv.jl")
 
     # A problem that throws is skipped with a warning, so running clean means
     # no warning at all.
-    @test_logs min_level = Warn LVB._precompile_workload(nothing)
-    # Float32 and the KernelAbstractions CPU backend compile every model
-    # again (the latter at two sizes); for CI time, only the test20 problems.
+    # Each workload compiles every callback of every model it is given; over
+    # all 144 problems that is more than CI time allows, so these run over
+    # the test20 problems.
     test20 = filter(n -> !startswith(string(n), "lv"), LVB.NAMES)
+    @test_logs min_level = Warn LVB._precompile_workload(nothing; names = test20)
     @test_logs min_level = Warn LVB._precompile_workload(nothing; T = Float32, names = test20)
     @test_logs min_level = Warn LVB._precompile_workload(CPU(); names = test20)
     @test_logs (:warn, r"skipping") match_mode = :any LVB._precompile_workload(nothing; T = String)
