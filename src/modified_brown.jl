@@ -10,6 +10,6 @@ function modified_brown_args end
 @inline modified_brown_constraint4(x, n) = 8 * x[n-2] * (x[n-2]^2 - x[n-3]) - 2 * (1 - x[n-2]) + 4 * (x[n-2] - x[n-1]^2) + x[n-3]^2 - x[n-4] + x[n-1] - x[n]^2 + x[n-4]^2 + x[n] - x[n-5]
 @inline modified_brown_constraint5(x, n) = 8 * x[n-1] * (x[n-1]^2 - x[n-2]) - 2 * (1 - x[n-1]) + 4 * (x[n-1] - x[n]^2) + x[n-2]^2 - x[n-3] + x[n] + x[n-3]^2 - x[n-4]
 @inline modified_brown_constraint6(x, n) = 8 * x[n] * (x[n]^2 - x[n-1]) - 2 * (1 - x[n]) + x[n-1]^2 - x[n-2] + x[n-2]^2 - x[n-3]
-@inline modified_brown_objective(x, i) = (x[2i-1] - 3)^2 / 1000 - (x[2i-1] - x[2i]) + exp(20 * (x[2i-1] - x[2i]))
-# T-aware overload: avoids Float64 inv(1000) constant in the derivative when T is Float32.
-@inline modified_brown_objective(x, i, ::Type{T}) where {T} = (x[2i-1] - 3)^2 / T(1000) - (x[2i-1] - x[2i]) + exp(20 * (x[2i-1] - x[2i]))
+@inline modified_brown_objective(x, i) = (x[2i-1] - 3)^2 / 10000 - (x[2i-1] - x[2i]) + exp(20 * (x[2i-1] - x[2i]))
+# T-aware overload: avoids Float64 inv(10000) constant in the derivative when T is Float32.
+@inline modified_brown_objective(x, i, ::Type{T}) where {T} = (x[2i-1] - 3)^2 / T(10000) - (x[2i-1] - x[2i]) + exp(20 * (x[2i-1] - x[2i]))

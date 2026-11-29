@@ -2,7 +2,7 @@
     m = optimizer === nothing ? JuMP.Model() : JuMP.Model(optimizer)
     JuMP.@variable(m, x[1:N])
     for i in 1:N
-        JuMP.set_start_value(x[i], -1.0)
+        JuMP.set_start_value(x[i], LV.generalized_brown_start(i))
     end
     JuMP.@constraint(m, [k = 1:N-2], LV.generalized_brown_constraint(x, k) == 0)
     JuMP.@objective(m, Min, sum(LV.generalized_brown_objective(x, i) for i in 1:N÷2))

@@ -221,6 +221,8 @@ end
 
 runtests()
 
+include("reference.jl")
+
 @testset "precompile preference" begin
     LVB = LuksanVlcekBenchmark
     @test LVB.PRECOMPILE === load_preference(LVB, "precompile", false)

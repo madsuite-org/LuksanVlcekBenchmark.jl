@@ -8,6 +8,8 @@
     EM.@add_con(c, LV.trigo_tridiagonal_constraint3(x, n) for n in N:N)
     EM.@add_con(c, LV.trigo_tridiagonal_constraint4(x, n) for n in N:N)
     EM.@add_obj(c, LV.trigo_tridiagonal_objective(x, i) for i = 2:N-1)
+    EM.@add_obj(c, LV.trigo_tridiagonal_objective_first(x))
+    EM.@add_obj(c, LV.trigo_tridiagonal_objective_last(x, n) for n in N:N)
     return c
 end
 

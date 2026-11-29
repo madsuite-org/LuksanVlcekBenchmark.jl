@@ -8,12 +8,12 @@ function Chained_HS51_args end
 
 # Constraint index sets — see the note in Chained_HS46.jl.
 @inline Chained_HS51_nC(N) = 3 * (N - 1) ÷ 4
-Chained_HS51_l1(N) = [4 * div(i-1, 3) for i in 1:3:Chained_HS51_nC(N)-3]
-Chained_HS51_l2(N) = [4 * div(i-1, 3) for i in 2:3:Chained_HS51_nC(N)-3]
-Chained_HS51_l3(N) = [4 * div(i-1, 3) for i in 3:3:Chained_HS51_nC(N)-3]
+Chained_HS51_l1(N) = [4 * div(i-1, 3) for i in 1:3:Chained_HS51_nC(N)]
+Chained_HS51_l2(N) = [4 * div(i-1, 3) for i in 2:3:Chained_HS51_nC(N)]
+Chained_HS51_l3(N) = [4 * div(i-1, 3) for i in 3:3:Chained_HS51_nC(N)]
 @inline Chained_HS51_start(i) = mod(i, 4) == 1 ? 2.5 : mod(i, 4) == 2 ? 0.5 : mod(i, 4) == 3 ? 2.0 : -1.0
 @inline Chained_HS51_constraint1(x, l) = x[l+1]^2 + 3 * x[l+2] - 4
-@inline Chained_HS51_constraint2(x, l) = x[l+3]^2 + 2 * x[l+4] - 2 * x[l+5]
+@inline Chained_HS51_constraint2(x, l) = x[l+3]^2 + x[l+4] - 2 * x[l+5]
 @inline Chained_HS51_constraint3(x, l) = x[l+2]^2 - x[l+5]
 @inline Chained_HS51_objective(x, i) = (x[4(i-1)+1] - x[4(i-1)+2])^4 + (x[4(i-1)+2] + x[4(i-1)+3] - 2)^2 +
     (x[4(i-1)+4] - 1)^2 + (x[4(i-1)+5] - 1)^2
