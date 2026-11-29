@@ -20,3 +20,10 @@ lv25_nonlinear_biharmonic_side(N) = isqrt(N)
         2 * fn * fw * x[k-fw+fn*m] - 8 * fn * x[k+fn*m] + 2 * fn * fe * x[k+fe+fn*m] + fnn * x[k+2*fnn*m]
     return (20 * x[k] - p * (x[k] + abs(x[k])) / 2 - p * sign(2 * (2 * i - m - 2) + 1) + v)^2 / 2
 end
+# Every grid point with its neighbour flags, (i, j, fww, fw, fe, fee, fss, fs,
+# fn, fnn), so the recipe needs a single objective block.
+function lv25_nonlinear_biharmonic_points(N)
+    m = isqrt(N)
+    return [(i, j, Int(i > 2), Int(i > 1), Int(i < m), Int(i < m - 1),
+             Int(j > 2), Int(j > 1), Int(j < m), Int(j < m - 1)) for j in 1:m for i in 1:m]
+end

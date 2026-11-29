@@ -34,3 +34,10 @@ const lv25_driven_cavity_par = 500.0
     return (20 * x[k] + ss + 2 * sw - 8 * s + 2 * se + ww - 8 * w - 8 * e + ee + 2 * nw - 8 * n + 2 * ne + nn +
             p * (a1 * a3 - a2 * a4) / 4)^2 / 2
 end
+# Every grid point with its neighbour flags, (i, j, fww, fw, fe, fee, fss, fs,
+# fn, fnn), so the recipe needs a single objective block.
+function lv25_driven_cavity_points(N)
+    m = isqrt(N)
+    return [(i, j, Int(i > 2), Int(i > 1), Int(i < m), Int(i < m - 1),
+             Int(j > 2), Int(j > 1), Int(j < m), Int(j < m - 1)) for j in 1:m for i in 1:m]
+end
