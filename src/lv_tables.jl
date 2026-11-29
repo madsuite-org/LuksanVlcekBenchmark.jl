@@ -1,7 +1,11 @@
-# Problem names of the two further Lukšan–Vlček sets, in the order of the
-# authors' Fortran (`NEXT = 1, 2, …`).  Each name `p` defines `lv25_p_model`
-# (and `_recipe`, `_args`) or `lv18_p_model`.
+# Problem names of the three Lukšan–Vlček sets, in the order of the authors'
+# Fortran (`NEXT = 1, 2, …`).  Each name `p` defines `lv20_p_model`,
+# `lv25_p_model` or `lv18_p_model` (and `_recipe`, `_args`).
 #
+# lv20: sparse equality-constrained minimization, test20.for, described in
+#   L. Lukšan, J. Vlček, Sparse and partially separable test problems for
+#   unconstrained and equality constrained optimization, Tech. Rep. V-767, 1999
+#   (Section 5).  Problem 5.k is NEXT = k.
 # lv25: sparse unconstrained minimization, test25.for, described in
 #   L. Lukšan, C. Matonoha, J. Vlček, Sparse test problems for unconstrained
 #   optimization, Tech. Rep. V-1064, ICS AS CR, 2010.  Problem k is NEXT = k.
@@ -11,6 +15,27 @@
 #   (Section 4; the later problems are only in the Fortran).  Each is posed as
 #   the equality constraints F(x) = 0 with a zero objective.
 # Problems that have no name in the reports are named by their number.
+const LV20_PROBLEMS = (
+    :chained_rosenbrock,
+    :chained_wood,
+    :chained_powell_singular,
+    :chained_cragg_levy,
+    :generalized_broyden_tridiagonal,
+    :generalized_broyden_banded,
+    :trigonometric_tridiagonal,
+    :augmented_lagrangian,
+    :modified_brown,
+    :generalized_brown,
+    :chained_hs46,
+    :chained_hs47,
+    :chained_modified_hs48,
+    :chained_modified_hs49,
+    :chained_modified_hs50,
+    :chained_modified_hs51,
+    :chained_modified_hs52,
+    :chained_modified_hs53,
+)
+
 const LV25_PROBLEMS = (
     :chained_rosenbrock,
     :chained_wood,

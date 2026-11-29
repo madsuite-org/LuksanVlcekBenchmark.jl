@@ -29,3 +29,14 @@
         end
     end
 end
+
+# The names before the lv20_ prefix still work, with a deprecation warning, and
+# are not counted as problems.
+@testset "deprecated names" begin
+    LVB = LuksanVlcekBenchmark
+    @test !any(n -> n in LVB.DEPRECATED_NAMES, LVB.NAMES)
+    @test count(n -> endswith(string(n), "_model"), LVB.NAMES) == 144
+    old = @test_deprecated LVB.rosenrock_model(ExaModelsBackend(), 100)
+    new = LVB.lv20_chained_rosenbrock_model(ExaModelsBackend(), 100)
+    @test old.meta.nvar == new.meta.nvar && old.meta.x0 == new.meta.x0
+end
