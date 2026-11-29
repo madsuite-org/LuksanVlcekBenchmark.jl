@@ -6,6 +6,9 @@ function lv25_nonlinear_biharmonic_recipe end
 function lv25_nonlinear_biharmonic_args end
 # The size the reference uses for a requested N (TIUS25).
 lv25_nonlinear_biharmonic_size(N) = (N >= 16 || throw(ArgumentError("N must be at least 16")); isqrt(N)^2)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv25_nonlinear_biharmonic_round(N) = (N = max(N, 16); isqrt(N)^2)
 # The grid side M = INT(SQRT(N)); the variables are x_{i+(j-1)M}, 1 <= i, j <= M.
 lv25_nonlinear_biharmonic_side(N) = isqrt(N)
 # Residual at grid point (i, j) of the 13-point stencil, p = PAR = 500/(M+2)^4.

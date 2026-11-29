@@ -6,6 +6,9 @@ function lv25_wright_holt_model end
 function lv25_wright_holt_recipe end
 function lv25_wright_holt_args end
 lv25_wright_holt_size(N) = (N >= 4 || throw(ArgumentError("N must be at least 4")); N - mod(N, 4))
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv25_wright_holt_round(N) = (N = max(N, 4); N - mod(N, 4))
 @inline lv25_wright_holt_start(i) = sin(i)^2
 # The indices and exponents of every residual, as a table built from N.
 function lv25_wright_holt_terms(N)

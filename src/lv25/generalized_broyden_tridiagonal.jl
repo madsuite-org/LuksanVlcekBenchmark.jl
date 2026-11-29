@@ -5,6 +5,9 @@ function lv25_generalized_broyden_tridiagonal_recipe end
 function lv25_generalized_broyden_tridiagonal_args end
 # The size the reference uses for a requested N (TIUS25).
 lv25_generalized_broyden_tridiagonal_size(N) = (N >= 3 || throw(ArgumentError("N must be at least 3")); N)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv25_generalized_broyden_tridiagonal_round(N) = (N = max(N, 3); N)
 const lv25_generalized_broyden_tridiagonal_p = 7.0 / 3.0
 # Residual j; `lo`/`hi` say whether x[j-1] / x[j+1] exist (false at j = 1 / j = N).
 @inline function lv25_generalized_broyden_tridiagonal_residual(x, j, lo, hi)

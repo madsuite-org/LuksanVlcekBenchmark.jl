@@ -6,6 +6,9 @@ function lv25_p69_recipe end
 function lv25_p69_args end
 # The size the reference uses for a requested N (TIUS25).
 lv25_p69_size(N) = (N >= 3 || throw(ArgumentError("N must be at least 3")); N)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv25_p69_round(N) = (N = max(N, 3); N)
 @inline lv25_p69_start((i, n)) = 5 * min(i / (n + 1), 1 - i / (n + 1))
 # h = 1/(N+1), a1 = k h, a2 = (a1 - 1/2)^2.
 @inline lv25_p69_source(x, h, k) =

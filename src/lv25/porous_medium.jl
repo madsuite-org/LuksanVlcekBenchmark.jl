@@ -6,6 +6,9 @@ function lv25_porous_medium_recipe end
 function lv25_porous_medium_args end
 # The size the reference uses for a requested N (TIUS25).
 lv25_porous_medium_size(N) = (N >= 16 || throw(ArgumentError("N must be at least 16")); isqrt(N)^2)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv25_porous_medium_round(N) = (N = max(N, 16); isqrt(N)^2)
 # The grid side M = INT(SQRT(N)); the variables are x_{i+(j-1)M}, 1 <= i, j <= M.
 lv25_porous_medium_side(N) = isqrt(N)
 # x = 1 - i j/(m+1)^2 with m the grid side, as in TIUD25.  (TIUS25 divides by

@@ -6,6 +6,9 @@ function lv25_potra_rheinboldt_bvp_recipe end
 function lv25_potra_rheinboldt_bvp_args end
 # The size the reference uses for a requested N (TIUS25).
 lv25_potra_rheinboldt_bvp_size(N) = (N >= 10 || throw(ArgumentError("N must be at least 10")); N - mod(N, 2))
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv25_potra_rheinboldt_bvp_round(N) = (N = max(N, 10); N - mod(N, 2))
 # x_i = x_{M+i} = s(1-s), s = 2i/(N+2), M = N/2.
 @inline function lv25_potra_rheinboldt_bvp_start((k, n))
     i = k <= n ÷ 2 ? k : k - n ÷ 2

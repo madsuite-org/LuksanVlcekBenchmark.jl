@@ -152,7 +152,7 @@ function test_model(name, model_func)
                 # across representations: these problems are nonconvex, and
                 # constraint ordering and platform rounding can steer the
                 # interior-point iterates into different local minima (observed
-                # for cragg_levy: same model, different basins on x64 vs arm64).
+                # for lv20_chained_cragg_levy: same model, different basins on x64 vs arm64).
                 r_exa = madnlp(m_exa; print_level = MadNLP.ERROR)
                 @test r_exa.status == MadNLP.SOLVE_SUCCEEDED
                 @test r_ref.status == MadNLP.SOLVE_SUCCEEDED
@@ -217,7 +217,7 @@ function runtests()
             # values in reference_lv.jl, which also tests their recipes;
             # solving all of them here would add some 250 solves, several of
             # them hard by design.
-            startswith(string(name), "lv") && continue
+            (startswith(string(name), "lv25_") || startswith(string(name), "lv18_")) && continue
             test_model(string(name), model_func)
             test_recipe(chopsuffix(string(name), "_model"), (N_TEST, N_TEST + 37))
         end
@@ -228,6 +228,7 @@ runtests()
 
 include("reference.jl")
 include("reference_lv.jl")
+include("recipe_size.jl")
 
 @testset "precompile preference" begin
     LVB = LuksanVlcekBenchmark
@@ -249,7 +250,7 @@ include("reference_lv.jl")
     # Each workload compiles every callback of every model it is given; over
     # all 144 problems that is more than CI time allows, so these run over
     # the test20 problems.
-    test20 = filter(n -> !startswith(string(n), "lv"), LVB.NAMES)
+    test20 = filter(n -> startswith(string(n), "lv20_"), LVB.NAMES)
     @test_logs min_level = Warn LVB._precompile_workload(nothing; names = test20)
     @test_logs min_level = Warn LVB._precompile_workload(nothing; T = Float32, names = test20)
     @test_logs min_level = Warn LVB._precompile_workload(CPU(); names = test20)
@@ -268,13 +269,13 @@ end
     dir = mktempdir()
     r = withenv("CNLPLIB_PATH" => dir, "CNLPMODELS_PATH" => dir) do
         # Only the two models read back below; the library workflow builds all of them.
-        ExaModelsCompiler.compile_all(LuksanVlcekBenchmark; only = (:rosenrock, :wood))
+        ExaModelsCompiler.compile_all(LuksanVlcekBenchmark; only = (:lv20_chained_rosenbrock, :lv20_chained_wood))
     end
     @test isfile(r.libpath)
     lib = CNLPLib.load(r.libpath)
 
     b = ExaModelsBackend()
-    for name in (:rosenrock, :wood)
+    for name in (:lv20_chained_rosenbrock, :lv20_chained_wood)
         m = CNLPLib.CNLPModel(lib, getfield(LuksanVlcekBenchmark, Symbol(name, :_args))(b, 137)...;
                                  prefix = String(name))
         ref = getfield(LuksanVlcekBenchmark, Symbol(name, :_model))(b, 137)

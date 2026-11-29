@@ -5,6 +5,9 @@ function lv25_chained_modified_hs48_model end
 function lv25_chained_modified_hs48_recipe end
 function lv25_chained_modified_hs48_args end
 lv25_chained_modified_hs48_size(N) = (N >= 5 || throw(ArgumentError("N must be at least 5")); N - mod(N - 5, 3))
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv25_chained_modified_hs48_round(N) = (N = max(N, 5); N - mod(N - 5, 3))
 @inline function lv25_chained_modified_hs48_objective(x, k)
     return 0.5 * (10 * (x[k]^2 - x[k+1]))^2 +
            0.5 * (10 * (x[k+1]^2 - x[k+2]))^2 +

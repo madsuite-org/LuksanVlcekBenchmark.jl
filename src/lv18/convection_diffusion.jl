@@ -5,6 +5,9 @@ function lv18_convection_diffusion_model end
 function lv18_convection_diffusion_recipe end
 function lv18_convection_diffusion_args end
 lv18_convection_diffusion_size(N) = (N >= 16 || throw(ArgumentError("N must be at least 16")); isqrt(N)^2)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv18_convection_diffusion_round(N) = (N = max(N, 16); isqrt(N)^2)
 lv18_convection_diffusion_side(N) = isqrt(N)
 @inline lv18_convection_diffusion_par(M) = 1 / (M + 1)
 @inline lv18_convection_diffusion_center(x, i, j, M, par) =

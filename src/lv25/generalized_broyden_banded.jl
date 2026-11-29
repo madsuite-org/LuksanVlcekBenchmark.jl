@@ -5,6 +5,9 @@ function lv25_generalized_broyden_banded_recipe end
 function lv25_generalized_broyden_banded_args end
 # The size the reference uses for a requested N (TIUS25).
 lv25_generalized_broyden_banded_size(N) = (N >= 7 || throw(ArgumentError("N must be at least 7")); N)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv25_generalized_broyden_banded_round(N) = (N = max(N, 7); N)
 const lv25_generalized_broyden_banded_p = 7.0 / 3.0
 # Residual j over the band i = j-lo, …, j+hi, i ≠ j; lo = min(5, j-1) and
 # hi = min(1, N-j), literal integers at each call site.

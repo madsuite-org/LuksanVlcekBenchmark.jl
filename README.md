@@ -11,12 +11,14 @@ Three sets of problems by Lukšan and Vlček, each matching the authors' Fortran
 
 | Set | Names | Problems | Source |
 |---|---|---|---|
-| Equality-constrained minimization | `rosenrock_model`, `wood_model`, …, `Chained_HS53_model` | 18 | `test20.for`, TR V-767 Section 5 |
+| Equality-constrained minimization | `lv20_chained_rosenbrock_model`, `lv20_chained_wood_model`, …, `lv20_chained_modified_hs53_model` | 18 | `test20.for`, TR V-767 Section 5 |
 | Unconstrained minimization | `lv25_<name>_model` | 82 | `test25.for`, TR V-1064 |
 | Systems of nonlinear equations F(x) = 0, posed as equality constraints with no objective | `lv18_<name>_model` | 44 | `test18.for`, TR V-767 Section 4 |
 
-`LuksanVlcekBenchmark.LV25_PROBLEMS` and `LV18_PROBLEMS` list the names in the
-order of the Fortran. Every model takes a requested size `N` and uses the size
+`LuksanVlcekBenchmark.LV20_PROBLEMS`, `LV25_PROBLEMS` and `LV18_PROBLEMS` list the
+names in the order of the Fortran; a model is `lv20_<name>_model`, and so on. The
+test20 problems were earlier named `rosenrock_model`, `wood_model`, …,
+`Chained_HS53_model`; those names still work, with a deprecation warning. Every model takes a requested size `N` and uses the size
 the reference uses for it (for example, rounded to an even number or to a
 square grid).
 
@@ -56,7 +58,7 @@ From Julia, through [CNLPLib.jl](https://github.com/madsuite-org/CNLPLib.jl):
 
 ```julia
 using CNLPLib, MadNLP
-madnlp(CNLPModel("@lv", :wood, 100_000))
+madnlp(CNLPModel("@lv", :lv20_chained_wood, 100_000))
 ```
 
 To build it yourself, with ExaModelsCompiler loaded:

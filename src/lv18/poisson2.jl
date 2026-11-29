@@ -6,6 +6,9 @@ function lv18_poisson2_model end
 function lv18_poisson2_recipe end
 function lv18_poisson2_args end
 lv18_poisson2_size(N) = (N >= 16 || throw(ArgumentError("N must be at least 16")); isqrt(N)^2)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv18_poisson2_round(N) = (N = max(N, 16); isqrt(N)^2)
 lv18_poisson2_side(N) = isqrt(N)
 @inline lv18_poisson2_par(M) = 1 / (M + 1)^2
 @inline lv18_poisson2_center(x, i, j, M, par, p) =

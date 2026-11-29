@@ -4,7 +4,12 @@
 function lv18_countercurrent_reactors2_model end
 function lv18_countercurrent_reactors2_recipe end
 function lv18_countercurrent_reactors2_args end
-lv18_countercurrent_reactors2_size(N) = (N >= 5 || throw(ArgumentError("N must be at least 5")); N - mod(N, 2))
+# The Fortran accepts N = 5, rounds it to 4, and then reads X(5) in equation 3;
+# 6 is the smallest size every equation stays within.
+lv18_countercurrent_reactors2_size(N) = (N >= 6 || throw(ArgumentError("N must be at least 6")); N - mod(N, 2))
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv18_countercurrent_reactors2_round(N) = (N = max(N, 6); N - mod(N, 2))
 @inline function lv18_countercurrent_reactors2_start(i)
     r = mod(i, 8)
     return r == 1 ? 0.1 : (r == 2 || r == 0) ? 0.2 : (r == 3 || r == 7) ? 0.3 : (r == 4 || r == 6) ? 0.4 : 0.5

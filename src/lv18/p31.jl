@@ -5,6 +5,9 @@ function lv18_p31_model end
 function lv18_p31_recipe end
 function lv18_p31_args end
 lv18_p31_size(N) = (N >= 3 || throw(ArgumentError("N must be at least 3")); N)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv18_p31_round(N) = (N = max(N, 3); N)
 @inline lv18_p31_start(i, N) = 5 * min(i / (N + 1), 1 - i / (N + 1))
 # The starting point as a vector (it depends on N, not only on i).
 lv18_p31_x0(N) = [lv18_p31_start(i, N) for i in 1:N]

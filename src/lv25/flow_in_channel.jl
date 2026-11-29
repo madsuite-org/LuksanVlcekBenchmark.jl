@@ -6,6 +6,9 @@ function lv25_flow_in_channel_recipe end
 function lv25_flow_in_channel_args end
 # The size the reference uses for a requested N (TIUS25).
 lv25_flow_in_channel_size(N) = (N >= 5 || throw(ArgumentError("N must be at least 5")); N)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv25_flow_in_channel_round(N) = (N = max(N, 5); N)
 # The start depends on N: it is generated over (i, N) pairs.
 @inline lv25_flow_in_channel_start((i, n)) = ((i + 0.5) / (n + 2) - 0.5)^2
 # Residual at x_k from its neighbours x_{k-2}, …, x_{k+2}; the boundary values

@@ -8,6 +8,9 @@ function lv18_potra_rheinboldt_bvp_model end
 function lv18_potra_rheinboldt_bvp_recipe end
 function lv18_potra_rheinboldt_bvp_args end
 lv18_potra_rheinboldt_bvp_size(N) = (N >= 4 || throw(ArgumentError("N must be at least 4")); N)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv18_potra_rheinboldt_bvp_round(N) = (N = max(N, 4); N)
 @inline function lv18_potra_rheinboldt_bvp_start(i, N)
     n1 = N ÷ 2
     i > 2n1 && return 0.0

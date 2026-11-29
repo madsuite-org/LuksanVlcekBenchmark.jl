@@ -5,6 +5,9 @@ function lv25_calvar2_recipe end
 function lv25_calvar2_args end
 # The size the reference uses for a requested N (TIUS25).
 lv25_calvar2_size(N) = (N >= 3 || throw(ArgumentError("N must be at least 3")); N)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv25_calvar2_round(N) = (N = max(N, 3); N)
 @inline lv25_calvar2_start(i, N) = Float64(i) * Float64(N + 1 - i) * (1.0 / (N + 1))^2
 @inline lv25_calvar2_start(t::Tuple) = lv25_calvar2_start(t...)
 # h = 1/(N+1).

@@ -5,6 +5,9 @@ function lv18_trigexp2_model end
 function lv18_trigexp2_recipe end
 function lv18_trigexp2_args end
 lv18_trigexp2_size(N) = (N >= 3 || throw(ArgumentError("N must be at least 3")); mod(N, 2) == 1 ? N : N - 1)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv18_trigexp2_round(N) = (N = max(N, 3); mod(N, 2) == 1 ? N : N - 1)
 # Odd equation k: the part coupling to x[k-2], x[k-1] (absent for k = 1) and
 # the part coupling to x[k+1], x[k+2] (absent for k = N).
 @inline lv18_trigexp2_behind(x, k) = -6 * (x[k-2] - x[k])^3 + 10 - 4 * x[k-1] -

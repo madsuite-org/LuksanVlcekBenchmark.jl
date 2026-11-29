@@ -6,6 +6,9 @@ function lv18_p44_model end
 function lv18_p44_recipe end
 function lv18_p44_args end
 lv18_p44_size(N) = (N >= 4 || throw(ArgumentError("N must be at least 4")); isqrt(N)^2)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv18_p44_round(N) = (N = max(N, 4); isqrt(N)^2)
 lv18_p44_side(N) = isqrt(N)
 @inline lv18_p44_h2(M) = 1 / (M + 1)^2
 @inline lv18_p44_center(x, i, j, M, h2) = 4 * x[i+(j-1)*M] + h2 * x[i+(j-1)*M]^2

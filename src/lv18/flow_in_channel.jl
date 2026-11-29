@@ -7,6 +7,9 @@ function lv18_flow_in_channel_model end
 function lv18_flow_in_channel_recipe end
 function lv18_flow_in_channel_args end
 lv18_flow_in_channel_size(N) = (N >= 5 || throw(ArgumentError("N must be at least 5")); N)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv18_flow_in_channel_round(N) = (N = max(N, 5); N)
 @inline lv18_flow_in_channel_start(i, N) = ((i + 0.5) / (N + 2) - 0.5)^2
 lv18_flow_in_channel_start_values(N) = [lv18_flow_in_channel_start(i, N) for i in 1:N]
 # The equation in terms of the five values y[k-2], ..., y[k+2].

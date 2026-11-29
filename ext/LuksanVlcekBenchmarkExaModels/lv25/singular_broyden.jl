@@ -1,7 +1,8 @@
 @inline function LV.lv25_singular_broyden_recipe(
     ::LV.ExaModelsBackend; T = Float64, backend = nothing, kwargs...,
 )
-    c, N = EM.ExaCore(T; backend = backend, kwargs..., nargs = Val(1))
+    c, N0 = EM.ExaCore(T; backend = backend, kwargs..., nargs = Val(1))
+    N = EM.ArgNode1(LV.lv25_singular_broyden_round, N0)
     EM.@add_var(c, x, N; start = -1)
     EM.@add_obj(c, LV.lv25_singular_broyden_first(x))
     EM.@add_obj(c, LV.lv25_singular_broyden_middle(x, k) for k = 2:N-1)

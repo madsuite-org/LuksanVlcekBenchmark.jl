@@ -5,6 +5,9 @@ function lv18_five_diagonal_system_model end
 function lv18_five_diagonal_system_recipe end
 function lv18_five_diagonal_system_args end
 lv18_five_diagonal_system_size(N) = (N >= 5 || throw(ArgumentError("N must be at least 5")); N)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv18_five_diagonal_system_round(N) = (N = max(N, 5); N)
 @inline lv18_five_diagonal_system_core(x, k) = 8 * x[k] * (x[k]^2 - x[k-1]) - 2 * (1 - x[k])
 @inline lv18_five_diagonal_system_a(x, k) = 4 * (x[k] - x[k+1]^2)
 @inline lv18_five_diagonal_system_b(x, k) = x[k+1] - x[k+2]^2

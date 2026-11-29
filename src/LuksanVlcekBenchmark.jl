@@ -8,24 +8,24 @@ abstract type AbstractModelerBackend end
 struct JuMPBackend <: AbstractModelerBackend end
 struct ExaModelsBackend <: AbstractModelerBackend end
 
-include("rosenrock.jl")
-include("wood.jl")
-include("chained_powell.jl")
-include("cragg_levy.jl")
-include("broyden_tridiagonal.jl")
-include("broyden_banded.jl")
-include("trigo_tridiagonal.jl")
-include("augmented_lagrangian.jl")
-include("modified_brown.jl")
-include("generalized_brown.jl")
-include("Chained_HS46.jl")
-include("Chained_HS47.jl")
-include("Chained_HS48.jl")
-include("Chained_HS49.jl")
-include("Chained_HS50.jl")
-include("Chained_HS51.jl")
-include("Chained_HS52.jl")
-include("Chained_HS53.jl")
+include("lv20_chained_rosenbrock.jl")
+include("lv20_chained_wood.jl")
+include("lv20_chained_powell_singular.jl")
+include("lv20_chained_cragg_levy.jl")
+include("lv20_generalized_broyden_tridiagonal.jl")
+include("lv20_generalized_broyden_banded.jl")
+include("lv20_trigonometric_tridiagonal.jl")
+include("lv20_augmented_lagrangian.jl")
+include("lv20_modified_brown.jl")
+include("lv20_generalized_brown.jl")
+include("lv20_chained_hs46.jl")
+include("lv20_chained_hs47.jl")
+include("lv20_chained_modified_hs48.jl")
+include("lv20_chained_modified_hs49.jl")
+include("lv20_chained_modified_hs50.jl")
+include("lv20_chained_modified_hs51.jl")
+include("lv20_chained_modified_hs52.jl")
+include("lv20_chained_modified_hs53.jl")
 include("lv_tables.jl")
 include("lv25/chained_rosenbrock.jl")
 include("lv25/chained_wood.jl")
@@ -154,6 +154,7 @@ include("lv18/potra_rheinboldt_bvp.jl")
 include("lv18/p43.jl")
 include("lv18/p44.jl")
 include("precompile.jl")
+include("deprecated.jl")
 
 # Every problem's public surface.  `*_model` is the model itself; `*_recipe` is
 # its structure with the size left open and `*_args` the values that close it,
@@ -161,7 +162,8 @@ include("precompile.jl")
 # not define the latter, and is exported exactly as it was.
 const NAMES = filter(names(LuksanVlcekBenchmark; all = true)) do x
     str = string(x)
-    any(endswith(str, sfx) for sfx in ("model", "recipe", "args")) && !startswith(str, "#")
+    any(endswith(str, sfx) for sfx in ("model", "recipe", "args")) && !startswith(str, "#") &&
+        !(x in DEPRECATED_NAMES)
 end
 
 for name in NAMES

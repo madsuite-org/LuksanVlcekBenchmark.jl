@@ -5,6 +5,9 @@ function lv25_discretized_variational_recipe end
 function lv25_discretized_variational_args end
 # The size the reference uses for a requested N (TIUS25).
 lv25_discretized_variational_size(N) = (N >= 3 || throw(ArgumentError("N must be at least 3")); N)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv25_discretized_variational_round(N) = (N = max(N, 3); N)
 @inline lv25_discretized_variational_start(i, N) = Float64(i) * Float64(N + 1 - i) * (1.0 / (N + 1))^2
 @inline lv25_discretized_variational_start(t::Tuple) = lv25_discretized_variational_start(t...)
 # Term j = 2, …, N with h = 1/(N+1), q = 2/h, r = 2h.  The Fortran branches on

@@ -5,6 +5,9 @@ function lv18_porous_medium_model end
 function lv18_porous_medium_recipe end
 function lv18_porous_medium_args end
 lv18_porous_medium_size(N) = (N >= 16 || throw(ArgumentError("N must be at least 16")); isqrt(N)^2)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv18_porous_medium_round(N) = (N = max(N, 16); isqrt(N)^2)
 lv18_porous_medium_side(N) = isqrt(N)
 @inline lv18_porous_medium_par(M) = 50 / (M + 1)
 @inline lv18_porous_medium_start(i, j, M) = 1 - i * j / (M + 1)^2

@@ -5,6 +5,9 @@ function lv25_trigonometric_system_model end
 function lv25_trigonometric_system_recipe end
 function lv25_trigonometric_system_args end
 lv25_trigonometric_system_size(N) = (N >= 5 || throw(ArgumentError("N must be at least 5")); N - mod(N, 5))
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv25_trigonometric_system_round(N) = (N = max(N, 5); N - mod(N, 5))
 # x[i] = 1/N; the start depends on N, so it is a table built from N.
 lv25_trigonometric_system_start(N) = fill(1 / N, N)
 @inline function lv25_trigonometric_system_objective(x, j)

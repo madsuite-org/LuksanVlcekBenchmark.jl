@@ -6,6 +6,9 @@ function lv25_p70_recipe end
 function lv25_p70_args end
 # The size the reference uses for a requested N (TIUS25).
 lv25_p70_size(N) = (N >= 3 || throw(ArgumentError("N must be at least 3")); N)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv25_p70_round(N) = (N = max(N, 3); N)
 @inline lv25_p70_start((i, n)) = 5 * min(i / (n + 1), 1 - i / (n + 1))
 # The source term carries a3 = -1e6 where k h < 1/2 and +1e6 elsewhere
 # (h = 1/(N+1) rounded as in the Fortran).  The first `lv25_p70_split(N)`
