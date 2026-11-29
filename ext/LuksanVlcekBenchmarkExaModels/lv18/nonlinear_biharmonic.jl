@@ -1,7 +1,8 @@
 @inline function LV.lv18_nonlinear_biharmonic_recipe(
     ::LV.ExaModelsBackend; T = Float64, backend = nothing, kwargs...,
 )
-    c, N = EM.ExaCore(T; backend = backend, kwargs..., nargs = Val(1))
+    c, N0 = EM.ExaCore(T; backend = backend, kwargs..., nargs = Val(1))
+    N = EM.ArgNode1(LV.lv18_nonlinear_biharmonic_round, N0)
     M = EM.ArgNode1(LV.lv18_nonlinear_biharmonic_side, N)
     par = T(500) / (M + 2)^4
     h = (M + 3) ÷ 2

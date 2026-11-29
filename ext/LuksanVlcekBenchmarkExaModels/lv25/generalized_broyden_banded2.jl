@@ -1,7 +1,8 @@
 @inline function LV.lv25_generalized_broyden_banded2_recipe(
     ::LV.ExaModelsBackend; T = Float64, backend = nothing, kwargs...,
 )
-    c, N = EM.ExaCore(T; backend = backend, kwargs..., nargs = Val(1))
+    c, N0 = EM.ExaCore(T; backend = backend, kwargs..., nargs = Val(1))
+    N = EM.ArgNode1(LV.lv25_generalized_broyden_banded2_round, N0)
     EM.@add_var(c, x, N; start = -1.0)
     # Rows 1-5 have fewer than five lower neighbours; row N has no upper one.
     EM.@add_obj(c, LV.lv25_generalized_broyden_banded2_objective(x, j, 0, 1) for j = 1:1)

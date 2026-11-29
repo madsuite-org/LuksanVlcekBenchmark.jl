@@ -1,7 +1,8 @@
 @inline function LV.lv18_structured_jacobian_recipe(
     ::LV.ExaModelsBackend; T = Float64, backend = nothing, kwargs...,
 )
-    c, N = EM.ExaCore(T; backend = backend, kwargs..., nargs = Val(1))
+    c, N0 = EM.ExaCore(T; backend = backend, kwargs..., nargs = Val(1))
+    N = EM.ArgNode1(LV.lv18_structured_jacobian_round, N0)
     EM.@add_var(c, x, N; start = -1)
     EM.@add_con(c, LV.lv18_structured_jacobian_first(x, n) for n in N:N)
     # Each interior row also reads the last index, so it is paired with N.

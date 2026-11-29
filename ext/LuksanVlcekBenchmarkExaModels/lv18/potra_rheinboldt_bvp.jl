@@ -1,7 +1,8 @@
 @inline function LV.lv18_potra_rheinboldt_bvp_recipe(
     ::LV.ExaModelsBackend; T = Float64, backend = nothing, kwargs...,
 )
-    c, N = EM.ExaCore(T; backend = backend, kwargs..., nargs = Val(1))
+    c, N0 = EM.ExaCore(T; backend = backend, kwargs..., nargs = Val(1))
+    N = EM.ArgNode1(LV.lv18_potra_rheinboldt_bvp_round, N0)
     n1 = N ÷ 2
     h = one(T) / (n1 + 1)
     EM.@add_var(c, x, N; start = EM.ArgNode1(LV.lv18_potra_rheinboldt_bvp_x0, N))

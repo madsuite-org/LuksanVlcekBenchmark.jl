@@ -5,6 +5,9 @@ function lv18_nonlinear_biharmonic_model end
 function lv18_nonlinear_biharmonic_recipe end
 function lv18_nonlinear_biharmonic_args end
 lv18_nonlinear_biharmonic_size(N) = (N >= 16 || throw(ArgumentError("N must be at least 16")); isqrt(N)^2)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv18_nonlinear_biharmonic_round(N) = (N = max(N, 16); isqrt(N)^2)
 lv18_nonlinear_biharmonic_side(N) = isqrt(N)
 @inline lv18_nonlinear_biharmonic_par(M) = 500 / (M + 2)^4
 @inline lv18_nonlinear_biharmonic_center(x, k, par) = 20 * x[k] - par * max(0, x[k])

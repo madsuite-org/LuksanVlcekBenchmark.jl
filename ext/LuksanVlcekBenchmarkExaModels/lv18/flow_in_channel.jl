@@ -1,7 +1,8 @@
 @inline function LV.lv18_flow_in_channel_recipe(
     ::LV.ExaModelsBackend; T = Float64, backend = nothing, kwargs...,
 )
-    c, N = EM.ExaCore(T; backend = backend, kwargs..., nargs = Val(1))
+    c, N0 = EM.ExaCore(T; backend = backend, kwargs..., nargs = Val(1))
+    N = EM.ArgNode1(LV.lv18_flow_in_channel_round, N0)
     p = T(500) / (N + 2)
     EM.@add_var(c, x, N; start = EM.ArgNode1(LV.lv18_flow_in_channel_start_values, N))
     EM.@add_con(c, LV.lv18_flow_in_channel_first(x, p))

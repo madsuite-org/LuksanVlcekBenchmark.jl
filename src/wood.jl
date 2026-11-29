@@ -6,6 +6,9 @@ function wood_recipe end
 function wood_args end
 # The size the reference uses for a requested N (TIUS20 in test20.for).
 wood_size(N) = (N >= 8 || throw(ArgumentError("N must be at least 8")); N - mod(N, 2))
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+wood_round(N) = (N = max(N, 8); N - mod(N, 2))
 @inline wood_start(i) = iseven(i) ? 1.0 : -2.0
 # The unit scalar `o` carries the numeric type, so start generators capture
 # an isbits value (GPU kernels reject Type{T} closure captures).

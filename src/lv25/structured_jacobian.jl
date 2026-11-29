@@ -6,6 +6,9 @@ function lv25_structured_jacobian_model end
 function lv25_structured_jacobian_recipe end
 function lv25_structured_jacobian_args end
 lv25_structured_jacobian_size(N) = (N >= 7 || throw(ArgumentError("N must be at least 7")); N)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv25_structured_jacobian_round(N) = (N = max(N, 7); N)
 @inline lv25_structured_jacobian_tail(x, n) = 3 * x[n-4] - x[n-3] - x[n-2] + 0.5 * x[n-1] - x[n] + 1
 @inline lv25_structured_jacobian_first(x, n) =
     0.5 * (-2 * x[1]^2 + 3 * x[1] - 2 * x[2] + lv25_structured_jacobian_tail(x, n))^2

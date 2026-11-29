@@ -1,7 +1,8 @@
 @inline function LV.generalized_brown_recipe(
     ::LV.ExaModelsBackend; T = Float64, backend = nothing, kwargs...,
 )
-    c, N = EM.ExaCore(T; backend = backend, kwargs..., nargs = Val(1))
+    c, N0 = EM.ExaCore(T; backend = backend, kwargs..., nargs = Val(1))
+    N = EM.ArgNode1(LV.generalized_brown_round, N0)
     o = T(1)
     EM.@add_var(c, x, N; start = Base.Generator(Base.Fix2(LV.generalized_brown_start, o), 1:N))
     EM.@add_con(c, LV.generalized_brown_constraint(x, k) for k = 1:N-2)

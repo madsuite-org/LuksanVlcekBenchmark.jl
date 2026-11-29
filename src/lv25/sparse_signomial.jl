@@ -5,6 +5,9 @@ function lv25_sparse_signomial_model end
 function lv25_sparse_signomial_recipe end
 function lv25_sparse_signomial_args end
 lv25_sparse_signomial_size(N) = (N >= 4 || throw(ArgumentError("N must be at least 4")); N - mod(N - 4, 2))
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv25_sparse_signomial_round(N) = (N = max(N, 4); N - mod(N - 4, 2))
 @inline function lv25_sparse_signomial_start(i)
     r = mod(i, 4)
     return r == 1 ? -0.8 : r == 2 ? 1.2 : r == 3 ? -1.2 : 0.8

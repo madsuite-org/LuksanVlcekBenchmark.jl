@@ -6,6 +6,9 @@ function lv18_p41_model end
 function lv18_p41_recipe end
 function lv18_p41_args end
 lv18_p41_size(N) = (N >= 3 || throw(ArgumentError("N must be at least 3")); N)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv18_p41_round(N) = (N = max(N, 3); N)
 const lv18_p41_al = 0.0
 const lv18_p41_be = 25.0
 const lv18_p41_ga = 20.0

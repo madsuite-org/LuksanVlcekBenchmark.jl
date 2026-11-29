@@ -5,6 +5,9 @@ function lv25_toint_quadratic_merging_model end
 function lv25_toint_quadratic_merging_recipe end
 function lv25_toint_quadratic_merging_args end
 lv25_toint_quadratic_merging_size(N) = (N >= 4 || throw(ArgumentError("N must be at least 4")); N - mod(N, 2))
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv25_toint_quadratic_merging_round(N) = (N = max(N, 4); N - mod(N, 2))
 @inline function lv25_toint_quadratic_merging_objective(x, k)
     a, b, c, d = x[k], x[k+1], x[k+2], x[k+3]
     return 0.5 * (a + 3 * b * (c - 1) + d^2 - 1)^2 +

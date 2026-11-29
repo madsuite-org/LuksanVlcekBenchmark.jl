@@ -9,6 +9,9 @@ function lv18_swirling_flow_model end
 function lv18_swirling_flow_recipe end
 function lv18_swirling_flow_args end
 lv18_swirling_flow_size(N) = (N >= 10 || throw(ArgumentError("N must be at least 10")); N - mod(N, 2))
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv18_swirling_flow_round(N) = (N = max(N, 10); N - mod(N, 2))
 @inline function lv18_swirling_flow_start(i, N)
     M = N ÷ 2
     return i <= M ? (i / (M + 1) - 0.5)^2 : (i - M) / (M + 1) - 0.5

@@ -5,6 +5,9 @@ function lv18_p32_model end
 function lv18_p32_recipe end
 function lv18_p32_args end
 lv18_p32_size(N) = (N >= 3 || throw(ArgumentError("N must be at least 3")); N)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv18_p32_round(N) = (N = max(N, 3); N)
 @inline lv18_p32_start(i, N) = 5 * min(i / (N + 1), 1 - i / (N + 1))
 lv18_p32_x0(N) = [lv18_p32_start(i, N) for i in 1:N]
 # The jump A3 = -1e6 for t < 1/2, +1e6 for t >= 1/2.  The Fortran tests the

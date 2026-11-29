@@ -228,6 +228,7 @@ runtests()
 
 include("reference.jl")
 include("reference_lv.jl")
+include("recipe_size.jl")
 
 @testset "precompile preference" begin
     LVB = LuksanVlcekBenchmark

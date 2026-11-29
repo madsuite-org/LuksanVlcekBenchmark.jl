@@ -7,6 +7,9 @@ function lv25_allgower_georg_bvp_args end
 # The size the reference uses for a requested N (TIUS25).
 # TIUS25 has no lower bound on N; N = 1 is a separate residual in TFFU25.
 lv25_allgower_georg_bvp_size(N) = (N >= 1 || throw(ArgumentError("N must be at least 1")); N)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv25_allgower_georg_bvp_round(N) = (N = max(N, 1); N)
 const lv25_allgower_georg_bvp_a = -9.0e-3
 const lv25_allgower_georg_bvp_b = 1.0e-3
 # The source carries +CA = 0.3 where t_k = a + k h <= 0 and -CB = -0.3 elsewhere,

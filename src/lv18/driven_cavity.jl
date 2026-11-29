@@ -10,6 +10,9 @@ function lv18_driven_cavity_model end
 function lv18_driven_cavity_recipe end
 function lv18_driven_cavity_args end
 lv18_driven_cavity_size(N) = (N >= 16 || throw(ArgumentError("N must be at least 16")); isqrt(N)^2)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv18_driven_cavity_round(N) = (N = max(N, 16); isqrt(N)^2)
 lv18_driven_cavity_side(N) = isqrt(N)
 const lv18_driven_cavity_par = 500.0
 @inline lv18_driven_cavity_h(M) = 0.5 / (M + 2)

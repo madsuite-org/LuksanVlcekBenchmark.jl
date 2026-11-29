@@ -6,6 +6,9 @@ function augmented_lagrangian_recipe end
 function augmented_lagrangian_args end
 # The size the reference uses for a requested N (TIUS20 in test20.for).
 augmented_lagrangian_size(N) = (N >= 5 || throw(ArgumentError("N must be at least 5")); N - mod(N, 5))
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+augmented_lagrangian_round(N) = (N = max(N, 5); N - mod(N, 5))
 @inline augmented_lagrangian_start(i) = mod(i, 2) == 1 ? -1.0 : 2.0
 # The unit scalar `o` carries the numeric type, so start generators capture
 # an isbits value (GPU kernels reject Type{T} closure captures).

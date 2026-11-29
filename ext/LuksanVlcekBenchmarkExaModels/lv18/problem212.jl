@@ -1,7 +1,8 @@
 @inline function LV.lv18_problem212_recipe(
     ::LV.ExaModelsBackend; T = Float64, backend = nothing, kwargs...,
 )
-    c, N = EM.ExaCore(T; backend = backend, kwargs..., nargs = Val(1))
+    c, N0 = EM.ExaCore(T; backend = backend, kwargs..., nargs = Val(1))
+    N = EM.ArgNode1(LV.lv18_problem212_round, N0)
     EM.@add_var(c, x, N; start = T(0.5))
     EM.@add_con(c, LV.lv18_problem212_first(x) + 0 * k for k in 1:1)
     EM.@add_con(c, LV.lv18_problem212_other(x, k) for k in 2:N)

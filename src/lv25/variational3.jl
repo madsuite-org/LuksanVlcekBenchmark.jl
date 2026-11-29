@@ -5,6 +5,9 @@ function lv25_variational3_recipe end
 function lv25_variational3_args end
 # The size the reference uses for a requested N (TIUS25).
 lv25_variational3_size(N) = (N >= 3 || throw(ArgumentError("N must be at least 3")); N)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv25_variational3_round(N) = (N = max(N, 3); N)
 @inline lv25_variational3_start(i, N) = (exp(2.0) / (N + 1) * i + 1) / 3
 @inline lv25_variational3_start(t::Tuple) = lv25_variational3_start(t...)
 # h = 1/(N+1).  End terms j = 1, N with k their one neighbour (2, N-1) and

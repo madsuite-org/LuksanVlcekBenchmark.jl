@@ -8,6 +8,9 @@ function Chained_HS46_args end
 # The size the reference uses for a requested N (TIUS20 in test20.for).
 Chained_HS46_size(N) = (N >= 5 || throw(ArgumentError("N must be at least 5")); N - mod(N - 2, 3))
 
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+Chained_HS46_round(N) = (N = max(N, 5); N - mod(N - 2, 3))
 # Constraint index sets.  These were comprehensions inside the constructor; a
 # recipe cannot write one, because the size they run over is not known when the
 # structure is built.  As named functions they can be deferred and run once, on

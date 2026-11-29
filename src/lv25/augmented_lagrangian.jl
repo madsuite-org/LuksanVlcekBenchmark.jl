@@ -5,6 +5,9 @@ function lv25_augmented_lagrangian_recipe end
 function lv25_augmented_lagrangian_args end
 # The size the reference uses for a requested N (TIUS25).
 lv25_augmented_lagrangian_size(N) = (N >= 5 || throw(ArgumentError("N must be at least 5")); N - mod(N, 5))
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv25_augmented_lagrangian_round(N) = (N = max(N, 5); N - mod(N, 5))
 @inline lv25_augmented_lagrangian_start(i) =
     i == 1 ? -2.0 : i == 2 ? 2.0 : mod(i, 5) == 3 ? 2.0 : -1.0
 const lv25_augmented_lagrangian_p = -0.2008e-2

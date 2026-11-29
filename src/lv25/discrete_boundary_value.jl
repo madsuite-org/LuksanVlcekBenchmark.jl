@@ -5,6 +5,9 @@ function lv25_discrete_boundary_value_recipe end
 function lv25_discrete_boundary_value_args end
 # The size the reference uses for a requested N (TIUS25).
 lv25_discrete_boundary_value_size(N) = (N >= 3 || throw(ArgumentError("N must be at least 3")); N)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+lv25_discrete_boundary_value_round(N) = (N = max(N, 3); N)
 @inline lv25_discrete_boundary_value_start(i, N) = (q = 1.0 / (N + 1) * i; q * (1 - q))
 @inline lv25_discrete_boundary_value_start(t::Tuple) = lv25_discrete_boundary_value_start(t...)
 # Residual j, h = 1/(N+1), q = h^2/2; `lo`/`hi` say whether x[j-1] / x[j+1] exist.

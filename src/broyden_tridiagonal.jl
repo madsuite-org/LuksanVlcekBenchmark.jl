@@ -7,6 +7,9 @@ function broyden_tridiagonal_recipe end
 function broyden_tridiagonal_args end
 # The size the reference uses for a requested N (TIUS20 in test20.for).
 broyden_tridiagonal_size(N) = (N >= 3 || throw(ArgumentError("N must be at least 3")); N)
+# The same size for the recipe argument, without the check: below the minimum it
+# rounds the minimum, so a compiled model never indexes outside its variables.
+broyden_tridiagonal_round(N) = (N = max(N, 3); N)
 @inline broyden_tridiagonal_constraint(x, k) = 8 * x[k+2] * (x[k+2]^2 - x[k+1]) - 2 * (1 - x[k+2]) +
     4 * (x[k+2] - x[k+3]^2) + x[k+1]^2 - x[k] + x[k+3] - x[k+4]^2
 @inline broyden_tridiagonal_objective(x, i) = abs((3 - 2 * x[i]) * x[i] - x[i-1] - x[i+1] + 1)^(7 / 3)

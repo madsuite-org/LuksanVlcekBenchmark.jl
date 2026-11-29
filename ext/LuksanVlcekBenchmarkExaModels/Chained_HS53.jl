@@ -1,7 +1,8 @@
 @inline function LV.Chained_HS53_recipe(
     ::LV.ExaModelsBackend; T = Float64, backend = nothing, kwargs...,
 )
-    c, N = EM.ExaCore(T; backend = backend, kwargs..., nargs = Val(1))
+    c, N0 = EM.ExaCore(T; backend = backend, kwargs..., nargs = Val(1))
+    N = EM.ArgNode1(LV.Chained_HS53_round, N0)
     EM.@add_var(c, x, N; start = LV.Chained_HS53_start(1))
     EM.@add_con(c, LV.Chained_HS53_constraint1(x, l) for l in EM.ArgNode1(LV.Chained_HS53_l1, N))
     EM.@add_con(c, LV.Chained_HS53_constraint2(x, l) for l in EM.ArgNode1(LV.Chained_HS53_l2, N))
