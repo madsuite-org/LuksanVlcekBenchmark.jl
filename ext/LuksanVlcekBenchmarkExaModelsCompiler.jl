@@ -1,7 +1,7 @@
 module LuksanVlcekBenchmarkExaModelsCompiler
 
 # Compiling every Luksan-Vlcek problem into one shared library.  The problems
-# are eighteen recipes over a single open size, so `compile_all` here is that
+# are recipes over a single open size, so `compile_all` here is that
 # list plus the size to close them at; everything else -- where the library
 # goes, which models to keep, whether to bundle a runtime -- is
 # ExaModelsCompiler's contract and is forwarded untouched.
