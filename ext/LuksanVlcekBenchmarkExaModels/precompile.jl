@@ -7,11 +7,11 @@ const PRECOMPILE_SIZES = (100, 100_000)
 # compiled as a standalone method rather than only inlined into the workload.
 _call(f, args...; kw...) = Base.invokelatest(f, args...; kw...)
 
-function LV._precompile_workload(backend; T = nothing)
+function LV._precompile_workload(backend; T = nothing, names = LV.NAMES)
     kw = backend === nothing ? (;) : (; backend)
     kw = T === nothing ? kw : (; kw..., T)
     sizes = backend === nothing ? PRECOMPILE_SIZES[1:1] : PRECOMPILE_SIZES
-    for name in LV.NAMES
+    for name in names
         endswith(string(name), "_model") || continue
         try
             model = getfield(LV, name)

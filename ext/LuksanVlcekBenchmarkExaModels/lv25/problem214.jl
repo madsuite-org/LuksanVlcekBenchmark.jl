@@ -1,0 +1,19 @@
+@inline function LV.lv25_problem214_recipe(
+    ::LV.ExaModelsBackend; T = Float64, backend = nothing, kwargs...,
+)
+    c, N = EM.ExaCore(T; backend = backend, kwargs..., nargs = Val(1))
+    EM.@add_var(c, x, N; start = -1.0)
+    EM.@add_obj(c, LV.lv25_problem214_obj(x[k], 0, 0, 0, 0, 0, x[k+1]) for k = 1:1)
+    EM.@add_obj(c, LV.lv25_problem214_obj(x[k], 0, 0, 0, 0, x[k-1], x[k+1]) for k = 2:2)
+    EM.@add_obj(c, LV.lv25_problem214_obj(x[k], 0, 0, 0, x[k-2], x[k-1], x[k+1]) for k = 3:3)
+    EM.@add_obj(c, LV.lv25_problem214_obj(x[k], 0, 0, x[k-3], x[k-2], x[k-1], x[k+1]) for k = 4:4)
+    EM.@add_obj(c, LV.lv25_problem214_obj(x[k], 0, x[k-4], x[k-3], x[k-2], x[k-1], x[k+1]) for k = 5:5)
+    EM.@add_obj(c, LV.lv25_problem214_obj(x[k], x[k-5], x[k-4], x[k-3], x[k-2], x[k-1], x[k+1]) for k = 6:N-1)
+    EM.@add_obj(c, LV.lv25_problem214_obj(x[k], x[k-5], x[k-4], x[k-3], x[k-2], x[k-1], 0) for k = N:N)
+    return c
+end
+
+@inline LV.lv25_problem214_args(::LV.ExaModelsBackend, N = 1000) = (LV.lv25_problem214_size(N),)
+
+@inline LV.lv25_problem214_model(b::LV.ExaModelsBackend, N = 1000; prod = false, kwargs...) =
+    EM.ExaModel(LV.lv25_problem214_recipe(b; kwargs...), LV.lv25_problem214_args(b, N)...; prod = prod)
