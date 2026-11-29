@@ -26,6 +26,10 @@ include("Chained_HS50.jl")
 include("Chained_HS51.jl")
 include("Chained_HS52.jl")
 include("Chained_HS53.jl")
+include("lv_tables.jl")
+for dir in ("lv25", "lv18"), file in sort(readdir(joinpath(@__DIR__, dir)))
+    include(joinpath(dir, file))
+end
 include("precompile.jl")
 
 # Every problem's public surface.  `*_model` is the model itself; `*_recipe` is

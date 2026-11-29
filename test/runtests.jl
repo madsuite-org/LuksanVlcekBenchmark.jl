@@ -213,7 +213,10 @@ function runtests()
         for name in LuksanVlcekBenchmark.NAMES
             endswith(string(name), "_model") || continue
             model_func = getfield(LuksanVlcekBenchmark, name)
-            test_model(string(name), model_func)
+            # The lv25 and lv18 problems are checked against the reference
+            # values in reference_lv.jl; solving all of them here would add
+            # some 250 solves, several of them hard by design.
+            startswith(string(name), "lv") || test_model(string(name), model_func)
             test_recipe(chopsuffix(string(name), "_model"), (N_TEST, N_TEST + 37))
         end
     end
@@ -222,6 +225,7 @@ end
 runtests()
 
 include("reference.jl")
+include("reference_lv.jl")
 
 @testset "precompile preference" begin
     LVB = LuksanVlcekBenchmark

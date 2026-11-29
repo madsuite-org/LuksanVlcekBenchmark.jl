@@ -1,0 +1,32 @@
+      PROGRAM REF25
+      INTEGER N,M,NEXT,IERR,I,N0
+      INTEGER IH(200000),JH(2000000)
+      REAL*8 X(20000),Y(20000),Z(20000),FMIN,XMAX,F,G,H
+      COMMON /EMPTY/ IH,JH
+      READ(*,*) N0
+      DO 100 NEXT=1,82
+      N=N0
+      IERR=0
+      CALL TIUS25(N,M,X,IH,JH,FMIN,XMAX,NEXT,IERR)
+      IF (IERR.NE.0) THEN
+      WRITE(*,'(A,2I6)') 'E ',NEXT,N
+      GOTO 100
+      ENDIF
+      DO 10 I=1,N
+      Y(I)=X(I)+0.1D0*SIN(DBLE(I))
+      Z(I)=X(I)+0.3D0*COS(2.0D0*DBLE(I))
+   10 CONTINUE
+      CALL TFFU25(N,X,F,NEXT)
+      CALL TFFU25(N,Y,G,NEXT)
+      CALL TFFU25(N,Z,H,NEXT)
+      WRITE(*,'(A,2I6,3ES25.16)') 'P ',NEXT,N,F,G,H
+      WRITE(*,'(A,1000ES25.16)') 'X ',(X(I),I=1,N)
+  100 CONTINUE
+      END
+      SUBROUTINE UXVSET(N,A,X)
+      INTEGER N,I
+      REAL*8 A,X(N)
+      DO 1 I=1,N
+      X(I)=A
+    1 CONTINUE
+      END

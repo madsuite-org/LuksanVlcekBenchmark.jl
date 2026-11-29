@@ -22,5 +22,8 @@ include("Chained_HS50.jl")
 include("Chained_HS51.jl")
 include("Chained_HS52.jl")
 include("Chained_HS53.jl")
+for dir in ("lv25", "lv18"), file in sort(readdir(joinpath(@__DIR__, dir)))
+    include(joinpath(dir, file))
+end
 
 end
