@@ -16,7 +16,7 @@
     return c
 end
 
-@inline LV.broyden_banded_args(::LV.ExaModelsBackend, N = 1000) = (N,)
+@inline LV.broyden_banded_args(::LV.ExaModelsBackend, N = 1000) = (LV.broyden_banded_size(N),)
 
 @inline LV.broyden_banded_model(b::LV.ExaModelsBackend, N = 1000; prod = false, kwargs...) =
     EM.ExaModel(LV.broyden_banded_recipe(b; kwargs...), LV.broyden_banded_args(b, N)...; prod = prod)

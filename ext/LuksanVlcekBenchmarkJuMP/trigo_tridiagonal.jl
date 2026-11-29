@@ -1,4 +1,5 @@
 @inline function LV.trigo_tridiagonal_model(::LV.JuMPBackend, N = 1000; optimizer = nothing, kwargs...)
+    N = LV.trigo_tridiagonal_size(N)
     n = N
     m = optimizer === nothing ? JuMP.Model() : JuMP.Model(optimizer)
     JuMP.@variable(m, x[1:N])
@@ -9,6 +10,7 @@
     JuMP.@constraint(m, LV.trigo_tridiagonal_constraint2(x) == 0)
     JuMP.@constraint(m, LV.trigo_tridiagonal_constraint3(x, n) == 0)
     JuMP.@constraint(m, LV.trigo_tridiagonal_constraint4(x, n) == 0)
-    JuMP.@objective(m, Min, sum(LV.trigo_tridiagonal_objective(x, i) for i in 2:N-1))
+    JuMP.@objective(m, Min, sum(LV.trigo_tridiagonal_objective(x, i) for i in 2:N-1) +
+        LV.trigo_tridiagonal_objective_first(x) + LV.trigo_tridiagonal_objective_last(x, n))
     return m
 end

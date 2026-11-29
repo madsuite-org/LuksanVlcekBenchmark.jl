@@ -8,10 +8,12 @@
     EM.@add_con(c, LV.trigo_tridiagonal_constraint3(x, n) for n in N:N)
     EM.@add_con(c, LV.trigo_tridiagonal_constraint4(x, n) for n in N:N)
     EM.@add_obj(c, LV.trigo_tridiagonal_objective(x, i) for i = 2:N-1)
+    EM.@add_obj(c, LV.trigo_tridiagonal_objective_first(x))
+    EM.@add_obj(c, LV.trigo_tridiagonal_objective_last(x, n) for n in N:N)
     return c
 end
 
-@inline LV.trigo_tridiagonal_args(::LV.ExaModelsBackend, N = 1000) = (N,)
+@inline LV.trigo_tridiagonal_args(::LV.ExaModelsBackend, N = 1000) = (LV.trigo_tridiagonal_size(N),)
 
 @inline LV.trigo_tridiagonal_model(b::LV.ExaModelsBackend, N = 1000; prod = false, kwargs...) =
     EM.ExaModel(LV.trigo_tridiagonal_recipe(b; kwargs...), LV.trigo_tridiagonal_args(b, N)...; prod = prod)

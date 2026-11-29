@@ -4,6 +4,8 @@
 function augmented_lagrangian_model end
 function augmented_lagrangian_recipe end
 function augmented_lagrangian_args end
+# The size the reference uses for a requested N (TIUS20 in test20.for).
+augmented_lagrangian_size(N) = (N >= 5 || throw(ArgumentError("N must be at least 5")); N - mod(N, 5))
 @inline augmented_lagrangian_start(i) = mod(i, 2) == 1 ? -1.0 : 2.0
 # The unit scalar `o` carries the numeric type, so start generators capture
 # an isbits value (GPU kernels reject Type{T} closure captures).
@@ -16,6 +18,6 @@ const augmented_lagrangian_l3 = -0.000261
 # even when h is Float32 — wrap the divisor in T(2) so the kernel stays in T.
 @inline augmented_lagrangian_constraint(x, h, k, ::Type{T}) where {T} = 2 * x[k+1] + h^2 * ((x[k+1] + h * (k+1) + 1)^3) / T(2) - x[k] - x[k+2]
 @inline augmented_lagrangian_objective(x, l1, l2, l3, i) = exp(x[5i] * x[5i-1] * x[5i-2] * x[5i-3] * x[5i-4]) +
-    10 * (x[5i]^2 + x[5i-1]^2 + x[5i-2]^2 + x[5i-3]^2 + x[5i-4]^2 - 10 - l1)^2 +
+    10 * ((x[5i]^2 + x[5i-1]^2 + x[5i-2]^2 + x[5i-3]^2 + x[5i-4]^2 - 10 - l1)^2 +
     (x[5i-3] * x[5i-2] - 5 * x[5i-1] * x[5i] - l2)^2 +
-    (x[5i-4]^3 + x[5i-3]^3 + 1 - l3)^2
+    (x[5i-4]^3 + x[5i-3]^3 + 1 - l3)^2)

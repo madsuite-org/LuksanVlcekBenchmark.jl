@@ -1,6 +1,6 @@
 [deps]
 CUDA = "052768ef-5323-5732-b1bb-66c8b64840ba"
-CNLPModels = "e8ddee8d-ce21-405b-9ec9-45cea2c1b284"
+CNLPLib = "e8ddee8d-ce21-405b-9ec9-45cea2c1b284"
 ExaModels = "1037b233-b668-4ce9-9b63-f9f681f55dd2"
 ExaModelsCompiler = "3d1e9a26-5b74-4f0c-9a2b-7c8f4e11d3a7"
 JuMP = "4076af6c-e467-56ae-b986-b466b2749572"
@@ -16,4 +16,4 @@ Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 # `precompile_callbacks` is on ExaModels main and in no release; this pin becomes a version bound at the next release.
 ExaModels = {rev = "e61ec619032821b82fb179be8b7c1e71c579ec03", url = "https://github.com/madsuite-org/ExaModels.jl"}
 ExaModelsCompiler = {rev = "e61ec619032821b82fb179be8b7c1e71c579ec03", url = "https://github.com/madsuite-org/ExaModels.jl", subdir = "ExaModelsCompiler"}
-CNLPModels = {rev = "master", url = "https://github.com/madsuite-org/CNLPModels.jl"}
+CNLPLib = {rev = "master", url = "https://github.com/madsuite-org/CNLPLib.jl"}

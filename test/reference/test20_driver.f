@@ -1,0 +1,28 @@
+      PROGRAM DRV
+      INTEGER N,M,NEXT,IERR,NC,MC,KC,I,N0
+      INTEGER IH(2000),JH(20000),IC(2000),JC(20000)
+      REAL*8 X(1000),Y(1000),FMIN,XMAX,F,FC
+      READ(*,*) N0
+      DO 100 NEXT=1,18
+      N=N0
+      CALL TIUS20(N,M,X,IH,JH,FMIN,XMAX,NEXT,IERR)
+      CALL TINS20(N,NC,MC,IC,JC,NEXT)
+      WRITE(*,'(A,3I6)') 'P ',NEXT,N,NC
+      DO 10 I=1,N
+      Y(I)=X(I)+0.1D0*SIN(DBLE(I))
+      WRITE(*,'(A,ES25.16)') 'X ',X(I)
+   10 CONTINUE
+      CALL TFFU20(N,X,F,NEXT)
+      WRITE(*,'(A,ES25.16)') 'F ',F
+      CALL TFFU20(N,Y,F,NEXT)
+      WRITE(*,'(A,ES25.16)') 'G ',F
+      DO 20 KC=1,NC
+      CALL TCFU20(N,KC,X,FC,NEXT)
+      WRITE(*,'(A,ES25.16)') 'C ',FC
+   20 CONTINUE
+      DO 30 KC=1,NC
+      CALL TCFU20(N,KC,Y,FC,NEXT)
+      WRITE(*,'(A,ES25.16)') 'D ',FC
+   30 CONTINUE
+  100 CONTINUE
+      END

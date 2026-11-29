@@ -4,6 +4,8 @@
 function chained_powell_model end
 function chained_powell_recipe end
 function chained_powell_args end
+# The size the reference uses for a requested N (TIUS20 in test20.for).
+chained_powell_size(N) = (N >= 4 || throw(ArgumentError("N must be at least 4")); N - mod(N, 2))
 @inline chained_powell_start(i) = mod(i, 4) == 1 ? 3.0 : mod(i, 4) == 2 ? -1.0 : mod(i, 4) == 3 ? 0.0 : 1.0
 @inline chained_powell_constraint1(x) = 3 * x[1]^3 + 2 * x[2] - 5 + sin(x[1] - x[2]) * sin(x[1] + x[2])
 @inline chained_powell_constraint2(x, N) = 4 * x[N] - x[N-1] * exp(x[N-1] - x[N]) - 3

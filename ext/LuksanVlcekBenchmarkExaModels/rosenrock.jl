@@ -8,7 +8,7 @@
     return c
 end
 
-@inline LV.rosenrock_args(::LV.ExaModelsBackend, N = 1000) = (N,)
+@inline LV.rosenrock_args(::LV.ExaModelsBackend, N = 1000) = (LV.rosenrock_size(N),)
 
 @inline LV.rosenrock_model(b::LV.ExaModelsBackend, N = 1000; prod = false, kwargs...) =
     EM.ExaModel(LV.rosenrock_recipe(b; kwargs...), LV.rosenrock_args(b, N)...; prod = prod)

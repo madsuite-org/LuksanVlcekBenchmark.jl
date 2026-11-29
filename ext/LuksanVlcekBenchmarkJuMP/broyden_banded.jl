@@ -1,4 +1,5 @@
 @inline function LV.broyden_banded_model(::LV.JuMPBackend, N = 1000; optimizer = nothing, kwargs...)
+    N = LV.broyden_banded_size(N)
     n = Int(N)
     m = optimizer === nothing ? JuMP.Model() : JuMP.Model(optimizer)
     JuMP.@variable(m, x[1:N])

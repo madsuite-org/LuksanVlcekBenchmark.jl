@@ -8,7 +8,7 @@
     return c
 end
 
-@inline LV.cragg_levy_args(::LV.ExaModelsBackend, N = 1000) = (N,)
+@inline LV.cragg_levy_args(::LV.ExaModelsBackend, N = 1000) = (LV.cragg_levy_size(N),)
 
 @inline LV.cragg_levy_model(b::LV.ExaModelsBackend, N = 1000; prod = false, kwargs...) =
     EM.ExaModel(LV.cragg_levy_recipe(b; kwargs...), LV.cragg_levy_args(b, N)...; prod = prod)

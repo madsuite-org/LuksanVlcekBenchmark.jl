@@ -1,8 +1,8 @@
 @inline function LV.Chained_HS52_model(::LV.JuMPBackend, N = 1000; optimizer = nothing, kwargs...)
-    nC    = 3 * (N - 1) ÷ 4
-    It_L1 = [4 * div(i-1, 3) for i in 1:3:nC-3]
-    It_L2 = [4 * div(i-1, 3) for i in 2:3:nC-3]
-    It_L3 = [4 * div(i-1, 3) for i in 3:3:nC-3]
+    N = LV.Chained_HS52_size(N)
+    It_L1 = LV.Chained_HS52_l1(N)
+    It_L2 = LV.Chained_HS52_l2(N)
+    It_L3 = LV.Chained_HS52_l3(N)
     m = optimizer === nothing ? JuMP.Model() : JuMP.Model(optimizer)
     JuMP.@variable(m, x[1:N])
     for i in 1:N

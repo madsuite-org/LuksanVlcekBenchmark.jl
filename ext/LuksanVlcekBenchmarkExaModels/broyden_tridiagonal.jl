@@ -9,7 +9,7 @@
     return c
 end
 
-@inline LV.broyden_tridiagonal_args(::LV.ExaModelsBackend, N = 1000) = (N,)
+@inline LV.broyden_tridiagonal_args(::LV.ExaModelsBackend, N = 1000) = (LV.broyden_tridiagonal_size(N),)
 
 @inline LV.broyden_tridiagonal_model(b::LV.ExaModelsBackend, N = 1000; prod = false, kwargs...) =
     EM.ExaModel(LV.broyden_tridiagonal_recipe(b; kwargs...), LV.broyden_tridiagonal_args(b, N)...; prod = prod)

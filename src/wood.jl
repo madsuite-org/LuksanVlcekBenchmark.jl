@@ -4,12 +4,15 @@
 function wood_model end
 function wood_recipe end
 function wood_args end
-@inline wood_start(i) = iseven(i) ? 0.0 : -2.0
+# The size the reference uses for a requested N (TIUS20 in test20.for).
+wood_size(N) = (N >= 8 || throw(ArgumentError("N must be at least 8")); N - mod(N, 2))
+@inline wood_start(i) = iseven(i) ? 1.0 : -2.0
 # The unit scalar `o` carries the numeric type, so start generators capture
 # an isbits value (GPU kernels reject Type{T} closure captures).
-@inline wood_start(i, o) = iseven(i) ? zero(o) : -2o
+@inline wood_start(i, o) = iseven(i) ? o : -2o
 @inline wood_constraint(x, k) = (2 + 5 * x[k+5]^2) * x[k+5] + 1
-@inline wood_constraint_aug(x, k) = x[k] * (1 + x[k]) + x[k+1] * (1 + x[k+1])
+@inline wood_constraint_aug(x, k) = x[k] * (1 + x[k]) + x[k+1] * (1 + x[k+1]) + x[k+2] * (1 + x[k+2]) +
+    x[k+3] * (1 + x[k+3]) + x[k+4] * (1 + x[k+4]) + x[k+5] * (1 + x[k+5]) + x[k+6] * (1 + x[k+6])
 @inline wood_objective(x, i) = 100 * (x[2i-1]^2 - x[2i])^2 + (x[2i-1] - 1)^2 +
     90  * (x[2i+1]^2 - x[2i+2])^2 + (x[2i+1] - 1)^2 +
     10  * (x[2i] + x[2i+2] - 2)^2 + (x[2i] - x[2i+2])^2 / 10
