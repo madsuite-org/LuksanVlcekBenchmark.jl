@@ -1,4 +1,4 @@
-# Problem 44 (not in V-767; a grid problem with boundary sources): test18.for NEXT = 44.
+# Problem 44 (only in test18.for, not in V-767): test18.for NEXT = 44.
 # The equations F(x) = 0 on an M x M grid, N = M^2, unknown k = i + (j - 1) M.
 # test18.for has no lower bound on N here; M = 1 would index outside x, so N >= 4.
 
