@@ -5,6 +5,8 @@
 function Chained_HS46_model end
 function Chained_HS46_recipe end
 function Chained_HS46_args end
+# The size the reference uses for a requested N (TIUS20 in test20.for).
+Chained_HS46_size(N) = (N >= 5 || throw(ArgumentError("N must be at least 5")); N - mod(N - 2, 3))
 
 # Constraint index sets.  These were comprehensions inside the constructor; a
 # recipe cannot write one, because the size they run over is not known when the

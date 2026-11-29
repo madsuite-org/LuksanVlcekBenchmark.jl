@@ -1,4 +1,5 @@
 @inline function LV.modified_brown_model(::LV.JuMPBackend, N = 1000; optimizer = nothing, kwargs...)
+    N = LV.modified_brown_size(N)
     n = Int(N)
     m = optimizer === nothing ? JuMP.Model() : JuMP.Model(optimizer)
     JuMP.@variable(m, x[1:N])

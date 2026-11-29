@@ -5,6 +5,8 @@
 function broyden_banded_model end
 function broyden_banded_recipe end
 function broyden_banded_args end
+# The size the reference uses for a requested N (TIUS20 in test20.for).
+broyden_banded_size(N) = (N >= 7 || throw(ArgumentError("N must be at least 7")); N - 1 + mod(N, 2))
 @inline broyden_banded_xi(x, i) = x[i] * (1 + x[i])
 @inline broyden_banded_kconstraint(x, k) = 4 * x[2k] - (x[2k-1] - x[2k+1]) * exp(x[2k-1] - x[2k] - x[2k+1]) - 3
 @inline broyden_banded_yconstraint(y, x, i) = y[i] - x[i-5] * (1 + x[i-5]) - x[i-4] * (1 + x[i-4]) -

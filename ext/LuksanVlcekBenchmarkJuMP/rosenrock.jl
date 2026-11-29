@@ -1,4 +1,5 @@
 @inline function LV.rosenrock_model(::LV.JuMPBackend, N = 1000; optimizer = nothing, kwargs...)
+    N = LV.rosenrock_size(N)
     m = optimizer === nothing ? JuMP.Model() : JuMP.Model(optimizer)
     JuMP.@variable(m, x[1:N])
     for i in 1:N

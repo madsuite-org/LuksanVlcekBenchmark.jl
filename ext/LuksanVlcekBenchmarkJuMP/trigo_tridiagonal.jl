@@ -1,4 +1,5 @@
 @inline function LV.trigo_tridiagonal_model(::LV.JuMPBackend, N = 1000; optimizer = nothing, kwargs...)
+    N = LV.trigo_tridiagonal_size(N)
     n = N
     m = optimizer === nothing ? JuMP.Model() : JuMP.Model(optimizer)
     JuMP.@variable(m, x[1:N])

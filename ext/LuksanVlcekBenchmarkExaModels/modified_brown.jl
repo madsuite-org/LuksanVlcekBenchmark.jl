@@ -14,7 +14,7 @@
     return c
 end
 
-@inline LV.modified_brown_args(::LV.ExaModelsBackend, N = 1000) = (N,)
+@inline LV.modified_brown_args(::LV.ExaModelsBackend, N = 1000) = (LV.modified_brown_size(N),)
 
 @inline LV.modified_brown_model(b::LV.ExaModelsBackend, N = 1000; prod = false, kwargs...) =
     EM.ExaModel(LV.modified_brown_recipe(b; kwargs...), LV.modified_brown_args(b, N)...; prod = prod)

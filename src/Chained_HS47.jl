@@ -5,6 +5,8 @@
 function Chained_HS47_model end
 function Chained_HS47_recipe end
 function Chained_HS47_args end
+# The size the reference uses for a requested N (TIUS20 in test20.for).
+Chained_HS47_size(N) = (N >= 5 || throw(ArgumentError("N must be at least 5")); N - mod(N - 1, 4))
 
 # Constraint index sets — see the note in Chained_HS46.jl.
 @inline Chained_HS47_nC(N) = 3 * (N - 1) ÷ 4

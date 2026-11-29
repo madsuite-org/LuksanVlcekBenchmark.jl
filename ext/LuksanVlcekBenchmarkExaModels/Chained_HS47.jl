@@ -10,7 +10,7 @@
     return c
 end
 
-@inline LV.Chained_HS47_args(::LV.ExaModelsBackend, N = 1000) = (N,)
+@inline LV.Chained_HS47_args(::LV.ExaModelsBackend, N = 1000) = (LV.Chained_HS47_size(N),)
 
 @inline LV.Chained_HS47_model(b::LV.ExaModelsBackend, N = 1000; prod = false, kwargs...) =
     EM.ExaModel(LV.Chained_HS47_recipe(b; kwargs...), LV.Chained_HS47_args(b, N)...; prod = prod)

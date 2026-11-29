@@ -14,7 +14,7 @@
     return c
 end
 
-@inline LV.wood_args(::LV.ExaModelsBackend, N = 1000) = (N,)
+@inline LV.wood_args(::LV.ExaModelsBackend, N = 1000) = (LV.wood_size(N),)
 
 @inline LV.wood_model(b::LV.ExaModelsBackend, N = 1000; prod = false, kwargs...) =
     EM.ExaModel(LV.wood_recipe(b; kwargs...), LV.wood_args(b, N)...; prod = prod)

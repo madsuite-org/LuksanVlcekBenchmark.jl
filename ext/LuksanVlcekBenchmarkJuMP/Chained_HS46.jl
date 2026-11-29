@@ -1,4 +1,5 @@
 @inline function LV.Chained_HS46_model(::LV.JuMPBackend, N = 1000; optimizer = nothing, kwargs...)
+    N = LV.Chained_HS46_size(N)
     It_L1 = LV.Chained_HS46_l1(N)
     It_L2 = LV.Chained_HS46_l2(N)
     m = optimizer === nothing ? JuMP.Model() : JuMP.Model(optimizer)

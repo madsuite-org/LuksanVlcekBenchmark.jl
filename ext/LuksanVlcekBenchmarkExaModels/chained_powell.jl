@@ -11,7 +11,7 @@
     return c
 end
 
-@inline LV.chained_powell_args(::LV.ExaModelsBackend, N = 1000) = (N,)
+@inline LV.chained_powell_args(::LV.ExaModelsBackend, N = 1000) = (LV.chained_powell_size(N),)
 
 @inline LV.chained_powell_model(b::LV.ExaModelsBackend, N = 1000; prod = false, kwargs...) =
     EM.ExaModel(LV.chained_powell_recipe(b; kwargs...), LV.chained_powell_args(b, N)...; prod = prod)

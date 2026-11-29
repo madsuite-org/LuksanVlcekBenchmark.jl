@@ -1,4 +1,5 @@
 @inline function LV.Chained_HS50_model(::LV.JuMPBackend, N = 1000; optimizer = nothing, kwargs...)
+    N = LV.Chained_HS50_size(N)
     It_L1 = LV.Chained_HS50_l1(N)
     It_L2 = LV.Chained_HS50_l2(N)
     It_L3 = LV.Chained_HS50_l3(N)

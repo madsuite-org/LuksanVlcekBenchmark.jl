@@ -9,7 +9,7 @@
     return c
 end
 
-@inline LV.generalized_brown_args(::LV.ExaModelsBackend, N = 1000) = (N,)
+@inline LV.generalized_brown_args(::LV.ExaModelsBackend, N = 1000) = (LV.generalized_brown_size(N),)
 
 @inline LV.generalized_brown_model(b::LV.ExaModelsBackend, N = 1000; prod = false, kwargs...) =
     EM.ExaModel(LV.generalized_brown_recipe(b; kwargs...), LV.generalized_brown_args(b, N)...; prod = prod)

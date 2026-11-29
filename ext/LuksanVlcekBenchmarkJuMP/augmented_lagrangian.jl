@@ -1,4 +1,5 @@
 @inline function LV.augmented_lagrangian_model(::LV.JuMPBackend, N = 1000; optimizer = nothing, kwargs...)
+    N = LV.augmented_lagrangian_size(N)
     h  = 1 / (N + 1)
     l1 = LV.augmented_lagrangian_l1
     l2 = LV.augmented_lagrangian_l2

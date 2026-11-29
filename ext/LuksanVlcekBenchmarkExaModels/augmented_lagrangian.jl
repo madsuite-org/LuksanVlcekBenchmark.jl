@@ -17,7 +17,7 @@
     return c
 end
 
-@inline LV.augmented_lagrangian_args(::LV.ExaModelsBackend, N = 1000) = (N,)
+@inline LV.augmented_lagrangian_args(::LV.ExaModelsBackend, N = 1000) = (LV.augmented_lagrangian_size(N),)
 
 @inline LV.augmented_lagrangian_model(b::LV.ExaModelsBackend, N = 1000; prod = false, kwargs...) =
     EM.ExaModel(LV.augmented_lagrangian_recipe(b; kwargs...), LV.augmented_lagrangian_args(b, N)...; prod = prod)
