@@ -13,8 +13,10 @@ on:
 
 jobs:
   library:
-    uses: madsuite-org/cnlplib/.github/workflows/library.yml@main
+    uses: madsuite-org/cnlplib/.github/workflows/library.yml@puma/platforms
     with:
       name: lv
+      platforms: '["linux-x86_64", "linux-aarch64", "macos-aarch64", "macos-x86_64", "windows-x86_64"]'
+      cnlplib-ref: puma/platforms   # testing cnlplib's platforms branch
     permissions:
       contents: write
