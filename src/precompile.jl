@@ -21,10 +21,11 @@ function set_precompile(flag::Bool)
 end
 
 """
-    _precompile_workload(backend; T = nothing)
+    _precompile_workload(backend; T = nothing, names = NAMES)
 
 Build every ExaModels problem on `backend` and call the callbacks a solver uses.
-`T` is passed only when given (Metal needs `Float32`).  A problem that throws is
+`T` is passed only when given (Metal needs `Float32`); `names` restricts the
+problems (entries not ending in `_model` are ignored).  A problem that throws is
 logged and skipped, so that one failure does not discard the image.  The method
 is in the ExaModels extension.
 """

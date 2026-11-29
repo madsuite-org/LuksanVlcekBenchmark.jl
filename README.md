@@ -4,6 +4,22 @@
 [![Coverage](https://codecov.io/gh/jerryfung110/LuksanVleckBenchmark.jl/branch/master/graph/badge.svg)](https://codecov.io/gh/jerryfung110/LuksanVleckBenchmark.jl)
 [![Coverage](https://coveralls.io/repos/github/jerryfung110/LuksanVleckBenchmark.jl/badge.svg?branch=master)](https://coveralls.io/github/jerryfung110/LuksanVleckBenchmark.jl?branch=master)
 
+## Problems
+
+Three sets of problems by Lukšan and Vlček, each matching the authors' Fortran
+(https://www.cs.cas.cz/luksan/test.html):
+
+| Set | Names | Problems | Source |
+|---|---|---|---|
+| Equality-constrained minimization | `rosenrock_model`, `wood_model`, …, `Chained_HS53_model` | 18 | `test20.for`, TR V-767 Section 5 |
+| Unconstrained minimization | `lv25_<name>_model` | 82 | `test25.for`, TR V-1064 |
+| Systems of nonlinear equations F(x) = 0, posed as equality constraints with no objective | `lv18_<name>_model` | 44 | `test18.for`, TR V-767 Section 4 |
+
+`LuksanVlcekBenchmark.LV25_PROBLEMS` and `LV18_PROBLEMS` list the names in the
+order of the Fortran. Every model takes a requested size `N` and uses the size
+the reference uses for it (for example, rounded to an even number or to a
+square grid).
+
 ## Precompiling models
 
 Each ExaModels model compiles its own code the first time it is built and

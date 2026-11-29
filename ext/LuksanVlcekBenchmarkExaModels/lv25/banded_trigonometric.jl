@@ -1,0 +1,15 @@
+@inline function LV.lv25_banded_trigonometric_recipe(
+    ::LV.ExaModelsBackend; T = Float64, backend = nothing, kwargs...,
+)
+    c, N = EM.ExaCore(T; backend = backend, kwargs..., nargs = Val(1))
+    EM.@add_var(c, x, N; start = 1.0)
+    EM.@add_obj(c, LV.lv25_banded_trigonometric_objective(x, j, false, true) for j = 1:1)
+    EM.@add_obj(c, LV.lv25_banded_trigonometric_objective(x, j, true, true) for j = 2:N-1)
+    EM.@add_obj(c, LV.lv25_banded_trigonometric_objective(x, j, true, false) for j = N:N)
+    return c
+end
+
+@inline LV.lv25_banded_trigonometric_args(::LV.ExaModelsBackend, N = 1000) = (LV.lv25_banded_trigonometric_size(N),)
+
+@inline LV.lv25_banded_trigonometric_model(b::LV.ExaModelsBackend, N = 1000; prod = false, kwargs...) =
+    EM.ExaModel(LV.lv25_banded_trigonometric_recipe(b; kwargs...), LV.lv25_banded_trigonometric_args(b, N)...; prod = prod)
