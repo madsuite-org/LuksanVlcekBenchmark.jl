@@ -1,7 +1,7 @@
 using Test
 using ExaModels
 using ExaModelsCompiler
-import CNLPModels
+import CNLPLib
 using JuMP
 using NLPModels
 using MadNLP
@@ -252,19 +252,19 @@ end
 # is at a size the library was not compiled for, since a model that only answers
 # at its compile-time size is not a recipe.
 @testset "compile_all" begin
-    # The default `path = "@lv"` installs onto the CNLPModels search path, which
-    # only exists if CNLPMODELS_PATH is set.  Point it at a temporary directory so
+    # The default `path = "@lv"` installs onto the CNLPLib search path, which
+    # only exists if CNLPLIB_PATH (or the older CNLPMODELS_PATH) is set.  Point it at a temporary directory so
     # the call stays the plain default one without writing into the user's depot.
     dir = mktempdir()
-    r = withenv("CNLPMODELS_PATH" => dir) do
+    r = withenv("CNLPLIB_PATH" => dir, "CNLPMODELS_PATH" => dir) do
         ExaModelsCompiler.compile_all(LuksanVlcekBenchmark)
     end
     @test isfile(r.libpath)
-    lib = CNLPModels.load(r.libpath)
+    lib = CNLPLib.load(r.libpath)
 
     b = ExaModelsBackend()
     for name in (:rosenrock, :wood)
-        m = CNLPModels.CNLPModel(lib, getfield(LuksanVlcekBenchmark, Symbol(name, :_args))(b, 137)...;
+        m = CNLPLib.CNLPModel(lib, getfield(LuksanVlcekBenchmark, Symbol(name, :_args))(b, 137)...;
                                  prefix = String(name))
         ref = getfield(LuksanVlcekBenchmark, Symbol(name, :_model))(b, 137)
         @test m.meta.nvar == ref.meta.nvar
