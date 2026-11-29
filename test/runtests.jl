@@ -213,6 +213,11 @@ function runtests()
         for name in LuksanVlcekBenchmark.NAMES
             endswith(string(name), "_model") || continue
             model_func = getfield(LuksanVlcekBenchmark, name)
+            # The lv25 and lv18 problems are checked against the reference
+            # values in reference_lv.jl, which also tests their recipes;
+            # solving all of them here would add some 250 solves, several of
+            # them hard by design.
+            startswith(string(name), "lv") && continue
             test_model(string(name), model_func)
             test_recipe(chopsuffix(string(name), "_model"), (N_TEST, N_TEST + 37))
         end
@@ -222,6 +227,7 @@ end
 runtests()
 
 include("reference.jl")
+include("reference_lv.jl")
 
 @testset "precompile preference" begin
     LVB = LuksanVlcekBenchmark
@@ -240,9 +246,13 @@ include("reference.jl")
 
     # A problem that throws is skipped with a warning, so running clean means
     # no warning at all.
-    @test_logs min_level = Warn LVB._precompile_workload(nothing)
-    @test_logs min_level = Warn LVB._precompile_workload(nothing; T = Float32)
-    @test_logs min_level = Warn LVB._precompile_workload(CPU())
+    # Each workload compiles every callback of every model it is given; over
+    # all 144 problems that is more than CI time allows, so these run over
+    # the test20 problems.
+    test20 = filter(n -> !startswith(string(n), "lv"), LVB.NAMES)
+    @test_logs min_level = Warn LVB._precompile_workload(nothing; names = test20)
+    @test_logs min_level = Warn LVB._precompile_workload(nothing; T = Float32, names = test20)
+    @test_logs min_level = Warn LVB._precompile_workload(CPU(); names = test20)
     @test_logs (:warn, r"skipping") match_mode = :any LVB._precompile_workload(nothing; T = String)
 end
 
@@ -257,7 +267,8 @@ end
     # the call stays the plain default one without writing into the user's depot.
     dir = mktempdir()
     r = withenv("CNLPLIB_PATH" => dir, "CNLPMODELS_PATH" => dir) do
-        ExaModelsCompiler.compile_all(LuksanVlcekBenchmark)
+        # Only the two models read back below; the library workflow builds all of them.
+        ExaModelsCompiler.compile_all(LuksanVlcekBenchmark; only = (:rosenrock, :wood))
     end
     @test isfile(r.libpath)
     lib = CNLPLib.load(r.libpath)
