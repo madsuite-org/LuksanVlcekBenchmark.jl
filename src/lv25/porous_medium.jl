@@ -8,16 +8,14 @@ function lv25_porous_medium_args end
 lv25_porous_medium_size(N) = (N >= 16 || throw(ArgumentError("N must be at least 16")); isqrt(N)^2)
 # The grid side M = INT(SQRT(N)); the variables are x_{i+(j-1)M}, 1 <= i, j <= M.
 lv25_porous_medium_side(N) = isqrt(N)
-# TIUS25 sets x = 1 - i j/(M+1)^2 with M its INTEGER ARGUMENT, not the grid
-# side: on entry M still holds what the previous call left there.  The
-# reference driver calls NEXT = 64 just before at the same N, which leaves
-# M = 7 m^2 - 10 m + 2 (its Hessian pattern size, m the grid side); that value
-# is reproduced here.
+# x = 1 - i j/(m+1)^2 with m the grid side, as in TIUD25.  (TIUS25 divides by
+# its integer argument M instead of the grid side MM, so its value depends on
+# the previous call; test/reference/ uses TIUS25 with MM.)
 @inline function lv25_porous_medium_start((k, n))
     m = isqrt(n)
     i = (k - 1) % m + 1
     j = (k - 1) ÷ m + 1
-    return 1 - i * j / (7 * m^2 - 10 * m + 3)^2
+    return 1 - i * j / (m + 1)^2
 end
 # Residual at grid point (i, j), p = PAR = 50/(M+1).  fw, fe, fs, fn are 1
 # where the neighbour is a variable; on the boundary its value is 1 (west,
