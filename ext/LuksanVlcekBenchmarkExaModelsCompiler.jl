@@ -28,10 +28,17 @@ function ExaModelsCompiler.compile_all(
     T = Float64,
     only = nothing,
     exclude = (),
+    chunk = nothing,
     kwargs...,
 )
     b = LV.ExaModelsBackend()
-    models = map(_problems()) do name
+    names = _problems()
+    if chunk !== nothing
+        k, n = chunk
+        0 <= k < n || throw(ArgumentError("chunk = ($k, $n): need 0 <= k < N"))
+        names = names[(k + 1):n:end]
+    end
+    models = map(names) do name
         recipe = getfield(LV, Symbol(name, :_recipe))
         args = getfield(LV, Symbol(name, :_args))
         name => (recipe(b; T = T), args(b, sizes)...)

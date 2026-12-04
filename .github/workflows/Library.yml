@@ -6,7 +6,7 @@ name: Library
 
 on:
   push:
-    branches: [main, xplat-cpu]
+    branches: [main, xplat-cpu, xplat-chunks]
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
@@ -19,5 +19,6 @@ jobs:
       device: ""
       cnlplib-ref: xplat-cpu
       examodelscompiler-rev: xplat-cpu
+      chunks: "3"
     permissions:
       contents: write
