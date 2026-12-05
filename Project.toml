@@ -1,6 +1,6 @@
 name = "LuksanVlcekBenchmark"
 uuid = "dc0393f0-98a3-4386-a65b-465e1307889b"
-version = "1.0.0"
+version = "1.1.0"
 authors = ["jerryfung", "sshin23", "and contributors"]
 
 [deps]
